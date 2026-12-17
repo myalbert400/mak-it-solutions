@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK IT SOLUTIONS | Ultra-Modern Tech Agency Ethiopia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #030712;
+            --text-color: #f3f4f6;
+            --card-bg: #111827;
+            --border-color: #374151;
+            --muted: #9ca3af;
+        }
+
+        #theme-checkbox:checked ~ * {
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --border-color: #cbd5e1;
+            --muted: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        
+        #theme-checkbox { display: none; }
+
+        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.8; overflow-x: hidden; transition: background-color 0.3s ease, color 0.3s ease; }
+        
+        header { background-color: var(--card-bg); backdrop-filter: blur(12px); display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-color); transition: background-color 0.3s ease, border-color 0.3s ease; }
+        .logo { font-size: 24px; font-weight: 800; color: var(--text-color); letter-spacing: 0.5px; }
+        .logo span { color: #6366f1; }
+        .nav-links { display: flex; align-items: center; }
+        nav a { color: var(--muted); text-decoration: none; margin-left: 25px; font-weight: 600; font-size: 14px; transition: color 0.3s ease; }
+        nav a:hover, nav a.active { color: #6366f1; }
+        
+        .theme-toggle-btn { background: var(--card-bg); border: 1px solid var(--border-color); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-color); margin-left: 25px; font-size: 16px; transition: 0.3s ease; }
+        .theme-toggle-btn:hover { border-color: #6366f1; color: #6366f1; }
+
+        #theme-checkbox:checked ~ header .theme-toggle-btn .fa-sun:before {
+            content: "\f186";
+        }
+
+        .hero { background: linear-gradient(135deg, rgba(3, 7, 18, 0.8), rgba(17, 24, 39, 0.8)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 0 20px; }
+        .hero-badge { background: rgba(99, 102, 241, 0.2); border: 1px solid #6366f1; color: #38bdf8; padding: 8px 20px; border-radius: 30px; font-size: 14px; font-weight: 600; margin-bottom: 25px; }
+        .hero h1 { font-size: 55px; margin-bottom: 20px; font-weight: 800; max-width: 950px; line-height: 1.15; }
+        .hero h1 span { background: linear-gradient(to right, #6366f1, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 18px; max-width: 750px; margin-bottom: 40px; color: #e2e8f0; }
+        .hero-btns { display: flex; gap: 20px; }
+        
+        .btn { background: #6366f1; color: #fff; padding: 15px 35px; border-radius: 35px; text-decoration: none; font-weight: 600; font-size: 16px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4); transition: 0.3s; }
+        .btn:hover { transform: translateY(-3px); opacity: 0.9; }
+        .btn-outline { background: transparent; border: 2px solid rgba(255,255,255,0.3); color: #fff; }
+        .btn-outline:hover { border-color: #6366f1; color: #6366f1; }
+
+        .stats-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding: 50px 8%; background-color: var(--card-bg); margin: -50px 8% 0 8%; border-radius: 20px; border: 1px solid var(--border-color); position: relative; z-index: 10; box-shadow: 0 20px 40px rgba(0,0,0,0.1); transition: background-color 0.3s ease, border-color 0.3s ease; }
+        .stat-box { text-align: center; }
+        .stat-box h2 { font-size: 40px; font-weight: 800; color: #6366f1; margin-bottom: 5px; }
+        .stat-box p { font-size: 15px; color: var(--muted); font-weight: 500; }
+
+        section { padding: 100px 8%; }
+        .section-title { text-align: center; font-size: 40px; margin-bottom: 15px; font-weight: 800; color: var(--text-color); }
+        .section-title span { color: #6366f1; }
+        .section-subtitle { text-align: center; font-size: 16px; color: var(--muted); max-width: 700px; margin: 0 auto 60px auto; }
+
+        .services-grid, .features-grid, .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 35px; }
+        .service-card, .feature-box, .portfolio-card, .about-container, .contact-info-box, .contact-form, footer { background-color: var(--card-bg); border-radius: 24px; border: 1px solid var(--border-color); transition: background-color 0.3s ease, border-color 0.3s ease; }
+        
+        .service-card, .feature-box, .portfolio-card { overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+        .service-card:hover, .feature-box:hover, .portfolio-card:hover { transform: translateY(-8px); border-color: #6366f1; box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3); }
+        
+        .service-img, .feature-img, .portfolio-img { height: 240px; width: 100%; object-fit: cover; }
+        .service-content, .feature-content, .portfolio-body { padding: 35px; }
+        .service-icon { font-size: 45px; color: #6366f1; margin-bottom: 20px; }
+        .service-content h3, .feature-box h4, .portfolio-body h3, .about-text h3 { margin-bottom: 15px; font-size: 22px; color: var(--text-color); font-weight: 700; }
+        .service-content p, .feature-box p, .portfolio-body p, .about-text p, .contact-item p { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+        
+        .service-list { list-style: none; border-top: 1px solid var(--border-color); padding-top: 20px; }
+        .service-list li { font-size: 14px; color: var(--muted); margin-bottom: 12px; display: flex; align-items: center; }
+        .service-list li i { font-size: 12px; color: #6366f1; margin-right: 12px; }
+
+        .feature-icon-wrapper { width: 60px; height: 60px; background: rgba(99, 102, 241, 0.15); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid #6366f1; }
+        .feature-box i { font-size: 26px; color: #6366f1; }
+
+        .portfolio-tag { background: rgba(99, 102, 241, 0.2); color: #38bdf8; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; margin-bottom: 15px; }
+        .portfolio-link { color: #6366f1; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+
+        .about-container { display: flex; align-items: center; justify-content: space-between; gap: 60px; padding: 60px; flex-wrap: wrap; }
+        .about-text { flex: 1; min-width: 320px; }
+        .about-img { flex: 1; min-width: 320px; }
+        .about-img img { width: 100%; border-radius: 20px; border: 1px solid #6366f1; object-fit: cover; height: 350px; }
+
+        .contact-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .contact-info-box, .contact-form { padding: 50px; }
+        .contact-item { display: flex; align-items: center; margin-bottom: 35px; }
+        .contact-item i { font-size: 32px; color: #6366f1; margin-right: 20px; }
+        .contact-item h4 { font-size: 18px; color: var(--text-color); font-weight: 700; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--border-color); background-color: var(--bg-color); color: var(--text-color); outline: none; font-size: 15px; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
+        .form-group input:focus, .form-group textarea:focus { border-color: #6366f1; box-shadow: 0 0 10px rgba(99, 102, 241, 0.4); }
+        .form-group textarea { height: 160px; resize: none; }
+
+        footer { text-align: center; padding: 40px; font-size: 15px; border-top: 1px solid var(--border-color); color: var(--muted); }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="theme-checkbox">
+
+    <header>
+        <div class="logo">MAK <span>IT SOLUTIONS</span></div>
+        <div class="nav-links">
+            <nav>
+                <a href="#home" class="active">Home</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <label for="theme-checkbox" class="theme-toggle-btn" aria-label="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </label>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-badge"><i class="fas fa-bolt"></i> Leading Tech Agency in Ethiopia</div>
+        <h1>Empowering Your Digital Future with <span>Advanced IT Solutions</span></h1>
+        <p>Headquartered in Addis Ababa, MAK IT SOLUTIONS delivers cutting-edge web design, deep data analytics, and enterprise-grade mobile apps to scale your business globally.</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn">Get Started Now <i class="fas fa-arrow-right"></i></a>
+            <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+    </section>
+
+    <div class="stats-section">
+        <div class="stat-box"><h2>150+</h2><p>Projects Completed</p></div>
+        <div class="stat-box"><h2>98%</h2><p>Client Satisfaction</p></div>
+        <div class="stat-box"><h2>10+</h2><p>Global Partners</p></div>
+        <div class="stat-box"><h2>24/7</h2><p>Dedicated Support</p></div>
+    </div>
+
+    <section id="services">
+        <h2 class="section-title">Our Comprehensive <span>Services</span></h2>
+        <p class="section-subtitle">We offer robust, end-to-end technology solutions tailored precisely to solve complex business challenges.</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Web Development" class="service-img">
+                <div class="service-content">
+                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Web Design & Development</h3>
+                    <p>We engineer secure, ultra-fast, and responsive websites designed to convert visitors into lifelong brand advocates.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> Custom E-Commerce & Payment Gateways</li>
+                        <li><i class="fas fa-check-circle"></i> Corporate & Enterprise Portals</li>
+                        <li><i class="fas fa-check-circle"></i> Advanced SEO & Core Web Vitals</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Data Analytics" class="service-img">
+                <div class="service-content">
+                    <div class="service-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Data Analytics & BI</h3>
+                    <p>Turn raw, complex business data into intelligent insights with custom reporting dashboards and predictive models.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> Interactive Business Intelligence Dashboards</li>
+                        <li><i class="fas fa-check-circle"></i> Advanced Data Cleansing & Processing</li>
+                        <li><i class="fas fa-check-circle"></i> Sales Forecasting & Market Trends</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80" alt="Mobile Apps" class="service-img">
+                <div class="service-content">
+                    <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile App Development</h3>
+                    <p>Engage your customers anywhere with sleek, intuitive native and cross-platform mobile applications for Android & iOS.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> Native Android & iOS Apps (Flutter/React)</li>
+                        <li><i class="fas fa-check-circle"></i> Seamless UI/UX Mobile Prototyping</li>
+                        <li><i class="fas fa-check-circle"></i> Secure API & Cloud Database Integration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">Featured <span>Portfolio</span></h2>
+        <p class="section-subtitle">A glimpse into some of our successful high-impact digital products delivered for clients.</p>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="E-Commerce Platform" class="portfolio-img">
+                <div class="portfolio-body">
+                    <span class="portfolio-tag">E-Commerce & FinTech</span>
+                    <h3>Habesha Supermarket App</h3>
+                    <p>A full-featured multi-vendor e-commerce web platform integrated with local digital payment gateways.</p>
+                    <a href="#contact" class="portfolio-link">View Case Study <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=600&q=80" alt="Data Dashboard" class="portfolio-img">
+                <div class="portfolio-body">
+                    <span class="portfolio-tag">Data Analytics & BI</span>
+                    <h3>Ethio-Logistics BI Portal</h3>
+                    <p>Interactive executive dashboard providing real-time fleet tracking and supply chain predictive analytics.</p>
+                    <a href="#contact" class="portfolio-link">View Case Study <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=600&q=80" alt="Corporate Portal" class="portfolio-img">
+                <div class="portfolio-body">
+                    <span class="portfolio-tag">Enterprise Software</span>
+                    <h3>Addis Banking Portal</h3>
+                    <p>Secure corporate web portal with high-grade encryption and ultra-fast loading core web vitals.</p>
+                    <a href="#contact" class="portfolio-link">View Case Study <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section" id="why-us">
+        <h2 class="section-title">Why Choose <span>MAK IT SOLUTIONS</span></h2>
+        <p class="section-subtitle">What sets us apart as your trusted technology partner in East Africa.</p>
+        
+        <div class="features-grid">
+            <div class="feature-box">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Global Quality" class="feature-img">
+                <div class="feature-content">
+                    <div class="feature-icon-wrapper"><i class="fas fa-award"></i></div>
+                    <h4>Global Quality</h4>
+                    <p>We adhere strictly to international coding, security, and design standards to ensure your digital products remain globally competitive.</p>
+                </div>
+            </div>
+
+            <div class="feature-box">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Expert Engineers" class="feature-img">
+                <div class="feature-content">
+                    <div class="feature-icon-wrapper"><i class="fas fa-users-cog"></i></div>
+                    <h4>Expert Engineers</h4>
+                    <p>Our multidisciplinary team of developers and data scientists master both local business dynamics and international technology trends.</p>
+                </div>
+            </div>
+
+            <div class="feature-box">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80" alt="24/7 Support" class="feature-img">
+                <div class="feature-content">
+                    <div class="feature-icon-wrapper"><i class="fas fa-headset"></i></div>
+                    <h4>24/7 Support</h4>
+                    <p>We stand by your side long after project launch, providing round-the-clock system maintenance, updates, and technical assistance.</p>
+                </div>
+            </div>
+
+            <div class="feature-box">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" alt="Fast & Scalable" class="feature-img">
+                <div class="feature-content">
+                    <div class="feature-icon-wrapper"><i class="fas fa-rocket"></i></div>
+                    <h4>Fast & Scalable</h4>
+                    <p>We build ultra-fast, high-performance IT infrastructure designed to scale smoothly alongside your business growth without downtime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About <span>Our Company</span></h2>
+        <p class="section-subtitle">Bridging traditional business models with next-generation digital technology.</p>
+        
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Leading Digital Transformation in Ethiopia</h3>
+                <p>MAK IT SOLUTIONS is a premier technology firm founded in Addis Ababa, Ethiopia. We specialize in transforming how organizations operate, scale, and engage with customers.</p>
+                <p>Our multidisciplinary team collaborates closely to deliver exceptional results that guarantee a high return on investment (ROI).</p>
+                <a href="#contact" class="btn" style="margin-top: 15px;">Partner With Us</a>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80" alt="Modern Innovation Building and Tech">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+        <p class="section-subtitle">Ready to elevate your business? Reach out to our team for a free consultation.</p>
+        
+        <div class="contact-wrapper">
+            <div class="contact-info-box">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h4>Call Us Directly</h4>
+                        <p>+251 904 925 382</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Send an Email</h4>
+                        <p>berhanu123@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Office Location</h4>
+                        <p>Bole Road, Addis Ababa, Ethiopia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Your Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" placeholder="Tell us about your project requirements..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; justify-content: center;"><i class="fas fa-paper-plane"></i> Send Message via Email</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 MAK IT SOLUTIONS. All Rights Reserved. Proudly based in Addis Ababa, Ethiopia.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            const recipientEmail = "berhanu123@gmail.com";
+            const subject = encodeURIComponent(New Project Inquiry from ${name});
+            const bodyText = encodeURIComponent(Name: ${name}\nEmail: ${email}\n\nMessage:\n${message});
+            
+            window.location.href = mailto:${recipientEmail}?subject=${subject}&body=${bodyText};
+        });
+    </script>
+</body>
+</html>
