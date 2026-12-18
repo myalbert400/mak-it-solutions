@@ -1,0 +1,10 @@
+# Plain static site: a single hand-written HTML page, no framework and no build step.
+[build]
+  publish = "."
+  command = ""
+
+# The page is named index3.html rather than index.html, so serve it at the site root.
+[[redirects]]
+  from = "/"
+  to = "/index3.html"
+  status = 200
